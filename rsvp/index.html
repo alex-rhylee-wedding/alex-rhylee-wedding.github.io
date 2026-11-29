@@ -20,33 +20,65 @@
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/menu.css">
 </head>
-<body class="site" data-root="../">
+<body class="site home" data-root="../" data-nav="top">
 
 <main>
-  <header class="page-header">
-    <p class="eyebrow">Kindly respond</p>
-    <h1 class="page-title">RSVP</h1>
-    <span class="rule"></span>
-    <p class="page-lead">We hope you can celebrate with us on Saturday, August 14, 2027.</p>
-  </header>
+  <section class="hero">
+    <!-- top navigation bar is inserted here by js/menu.js -->
+    <div class="flower-frame"><div class="flower-frame-body">
+      <h1 class="frame-title">Kindly RSVP</h1>
+      <p class="frame-lead">We would love to celebrate with you.</p>
 
-  <section class="page-body">
-    <div class="wrap">
-      <!-- EDIT: replace with the RSVP form or a link to it, plus the reply-by date -->
-      <div class="panel-block" style="text-align:center">
-        <h3>RSVP</h3>
-        <h2><span class="tbd">Details coming soon</span></h2>
-        <p>Our RSVP form will open here once invitations go out.</p>
+      <form id="rsvp-form" class="rsvp-form" novalidate>
+        <input type="hidden" name="form_type" value="rsvp">
+        <label>Full name
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>Will you be attending?
+          <select name="attending" required>
+            <option value="" selected disabled>Select</option>
+            <option value="Yes">Joyfully accepts</option>
+            <option value="No">Regretfully declines</option>
+          </select>
+        </label>
+        <!-- only shown to guests who are coming -->
+        <div class="rsvp-if-attending" id="rsvp-if-attending">
+          <label>Drink preference
+            <select name="drink">
+              <option value="No preference" selected>No preference</option>
+              <option value="Beer">Beer</option>
+              <option value="Wine">Wine</option>
+              <option value="Cocktails">Cocktails</option>
+              <option value="Non-alcoholic">Non-alcoholic</option>
+            </select>
+          </label>
+          <label style="margin-top: max(1rem, 2.2cqw)">Dietary restrictions
+            <textarea name="dietary" placeholder="Allergies, vegetarian, anything we should know"></textarea>
+          </label>
+        </div>
+        <label class="rsvp-check">
+          <input name="dress_code_viewed" type="checkbox" value="Yes" required>
+          <span>I have viewed the dress code. <a href="../dress-code/" target="_blank" rel="noopener">View the dress code</a></span>
+        </label>
+        <button type="submit" class="invite-rsvp rsvp-submit">Send RSVP</button>
+        <p class="rsvp-status" id="rsvp-status" role="status" hidden></p>
+      </form>
+
+      <div class="rsvp-thanks" id="rsvp-thanks" hidden>
+        <p class="frame-title">Thank you!</p>
+        <p id="rsvp-thanks-msg"></p>
       </div>
-    </div>
+    </div></div>
   </section>
+
+  <div class="floral-strip" aria-hidden="true"></div>
 </main>
 
 <footer class="site-footer">
-  <span class="footer-names">Rhylee &amp; Alex</span>
-  <a href="../">Back to home</a>
+  <span class="footer-mark">A &amp; R &middot; 08.14.2027</span>
 </footer>
 
 <script src="../js/menu.js"></script>
+<script src="../js/rsvp.js"></script>
 </body>
 </html>

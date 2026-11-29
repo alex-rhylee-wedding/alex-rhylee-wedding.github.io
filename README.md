@@ -12,13 +12,15 @@ food-menu/
 drink-requests/
 lodging/
 directions/
+our-story/            "Our Story": the save-the-date film in the flower frame
+rsvp/                 RSVP form in the flower frame (js/rsvp.js)
 registry/             Placeholder ("coming soon")
-rsvp/                 Placeholder ("coming soon")
 css/style.css         Original tokens, fonts, save-the-date styles (shared by every page)
 css/site.css          Home page + tab page styles
 css/menu.css          Top nav + FAQ drop-down (home), hamburger menu (other pages)
 js/menu.js            Builds the menu on every page  ← page list (MENU_ITEMS) lives here
 js/home.js            Home date line + countdown     ← wedding date lives here
+js/rsvp.js            RSVP form                      ← RSVP endpoint lives here
 img/floral-frame.webp Flower frame behind the home page names
 img/floral-strip.webp Pattern strip under the frame
 js/drinks.js          Drink request form             ← form endpoint lives here
@@ -59,6 +61,26 @@ function doPost(e) {
 ```
 Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
 Paste the `/exec` URL into `DRINK_ENDPOINT`.
+
+## Connect the RSVP form
+Until `RSVP_ENDPOINT` in `js/rsvp.js` is set, the RSVP form **does not accept
+RSVPs** — guests see "Online RSVPs aren't open just yet." To open it, use the
+same Sheet (or a new one) → Extensions → Apps Script, add:
+```js
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName("RSVPs") || ss.insertSheet("RSVPs");
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Timestamp", "Name", "Attending", "Drink", "Dietary", "Viewed dress code"]);
+  }
+  const p = e.parameter;
+  sheet.appendRow([new Date(), p.name, p.attending, p.drink || "", p.dietary || "", p.dress_code_viewed || ""]);
+  return ContentService.createTextOutput("ok");
+}
+```
+Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
+Paste the `/exec` URL into `RSVP_ENDPOINT`. (Each Apps Script project has one
+`doPost`, so use a separate project for this if the drink form already has one.)
 
 The save-the-date info form still posts to the `FORM_ENDPOINT` in `js/script.js`.
 

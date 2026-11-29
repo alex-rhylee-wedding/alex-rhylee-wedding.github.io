@@ -12,7 +12,7 @@
 // =========================================================
 const MENU_ITEMS = [
   { label: "Home",           path: "" },
-  { label: "Our Engagement", path: "save-the-date/" },
+  { label: "Our Story",      path: "our-story/" },
   { label: "FAQ", children: [
     { label: "Dress Code",              path: "dress-code/" },
     { label: "Drink Preferences",       path: "drink-requests/" },

@@ -12,6 +12,7 @@
   --lilac:        #D9ABC4;
   --sage-olive:   #878C55;
   --deep-olive:   #687238;
+  --rsvp-gold:    #F8E2A4;   /* "Kindly RSVP" button + countdown boxes */
 }
 
 /* style.css snaps every .screen; the home page scrolls freely */
@@ -46,9 +47,9 @@ body.site { background: var(--cream); }
   background: var(--butter);   /* solid butter yellow on the home page instead of the meadow painting */
 }
 
-/* HOME PAGE: every bit of text in deep olive. Re-pointing the text-color
-   tokens here (only on body.home) recolors the hero, countdown and footer
-   without touching the tab pages or save-the-date. */
+/* BUTTER PAGES (body.home: the home page, Our Story and RSVP): butter
+   background, every bit of text in deep olive. Re-pointing the text-color
+   tokens here recolors them without touching the tab pages or save-the-date. */
 body.home {
   --ink: var(--deep-olive);
   --ink-soft: var(--deep-olive);
@@ -57,6 +58,7 @@ body.home {
   background: var(--butter);
 }
 body.home .band--paper { background: transparent; }
+body.home .countdown-cell { background: var(--rsvp-gold); border-color: rgba(104, 114, 56, 0.35); }
 
 /* ---------------------------------------------------------
    INVITATION FRAME (home hero) — flower art in img/floral-frame.webp,
@@ -84,14 +86,21 @@ body.home .band--paper { background: transparent; }
 .invite-names {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 14cqw;
-  line-height: 0.92;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 10.5cqw;
+  line-height: 0.95;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-.invite-names .amp { font-size: 0.62em; line-height: 1.1; }
+.invite-names .amp {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 0.72em;
+  line-height: 1.05;
+  margin: 0.04em 0 -0.02em;
+}
 .invite-date {
   margin: 3.6cqw 0 0;
   font-family: var(--font-body);
@@ -105,7 +114,7 @@ body.home .band--paper { background: transparent; }
   padding: 0.9cqw 3.6cqw;
   border: 1px solid var(--deep-olive);
   border-radius: 50%;
-  background: #F8E2A4;
+  background: var(--rsvp-gold);
   box-shadow: 0 0 0 0.45cqw var(--butter), 0 0 0 calc(0.45cqw + 1px) var(--deep-olive);
   font-family: var(--font-display);
   font-size: max(0.95rem, 2.5cqw);
@@ -143,11 +152,155 @@ body.home .band--paper { background: transparent; }
 }
 .invite-link:hover { color: var(--hot-pink); }
 
+/* ---------------------------------------------------------
+   FLOWER FRAME THAT GROWS WITH ITS CONTENT (Our Story, RSVP).
+   The same artwork, cut into 9 pieces with border-image: the flower
+   corners and the bow keep their shape; only the plain vines along the
+   left and right sides stretch when the content is taller.
+   --------------------------------------------------------- */
+.flower-frame {                 /* sizing container: cqw = 1% of this width */
+  container-type: inline-size;
+  width: min(100%, 56rem);
+  margin: 1.6rem auto 0;
+}
+.flower-frame-body {
+  position: relative;
+  aspect-ratio: 1380 / 1300;     /* never shorter than the original art */
+  padding: 26cqw 24cqw 24cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--deep-olive);
+}
+.flower-frame-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 29.2cqw 38cqw 28.3cqw 38cqw;
+  border-image: url('../img/floral-frame.webp') 31% 38% 30% 38% stretch;
+}
+.flower-frame-body > * { position: relative; }
+
+/* Our Story: the save-the-date film */
+.story-video {
+  width: 40cqw;
+  aspect-ratio: 9 / 16;
+  border: 5px solid var(--rsvp-gold);
+  outline: 1px solid var(--deep-olive);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--deep-olive);
+  box-shadow: 0 30px 60px -36px rgba(59, 54, 46, 0.55);
+}
+.story-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* RSVP */
+.frame-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: max(2.6rem, 8cqw);
+  line-height: 1;
+}
+.frame-lead {
+  margin: 1.2cqw 0 0;
+  font-family: var(--font-display);
+  font-size: max(1.05rem, 2.4cqw);
+}
+.rsvp-form {
+  width: 100%;
+  margin-top: 3cqw;
+  display: flex;
+  flex-direction: column;
+  gap: max(1rem, 2.2cqw);
+  text-align: left;
+}
+.rsvp-form label,
+.rsvp-form legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: max(1.05rem, 2.2cqw);
+  color: var(--deep-olive);
+}
+.rsvp-form input[type="text"],
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--deep-olive);
+  background: var(--butter);
+  border: 1px solid var(--sage-olive);
+  border-radius: 0;
+  padding: 0.7rem 0.9rem;
+}
+.rsvp-form select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--deep-olive) 50%),
+                    linear-gradient(135deg, var(--deep-olive) 50%, transparent 50%);
+  background-position: calc(100% - 1.2rem) 52%, calc(100% - 0.85rem) 52%;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+  padding-right: 2.4rem;
+}
+.rsvp-form textarea { min-height: 6rem; resize: vertical; }
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus { outline: 2px solid var(--golden); outline-offset: 1px; border-color: var(--deep-olive); }
+.rsvp-check {
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 0.7rem !important;
+  font-size: max(1rem, 2cqw) !important;
+  line-height: 1.35;
+}
+.rsvp-check input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--deep-olive);
+}
+.rsvp-check a { color: var(--deep-olive); text-underline-offset: 3px; white-space: nowrap; }
+.rsvp-check a:hover { color: var(--hot-pink); }
+.rsvp-submit {
+  align-self: center;
+  margin-top: 0.6rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.12em !important;
+  padding: 0.7rem 2.6rem !important;
+}
+.rsvp-status {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.rsvp-thanks { text-align: center; }
+.rsvp-thanks .frame-title { margin-bottom: 1rem; }
+.rsvp-thanks p { font-family: var(--font-display); font-size: max(1.1rem, 2.4cqw); margin: 0.4rem 0; }
+
+@media (max-width: 560px) {
+  .flower-frame { margin-top: 0.8rem; }
+  .flower-frame-body { padding: 27cqw 16cqw 25cqw; }
+  .story-video { width: 62cqw; }
+}
+
 /* patterned ribbon under the frame (img/floral-strip.webp) */
 .floral-strip {
   width: min(100% - 3rem, 56rem);
   aspect-ratio: 1380 / 58;
-  margin: 0 auto;
+  margin: 0 auto 3rem;
   background: url('../img/floral-strip.webp') center / 100% 100% no-repeat;
 }
 
@@ -162,7 +315,7 @@ body.home .band--paper { background: transparent; }
   .hero { padding: 0 0 2rem; }
   .invite-frame { margin-top: 0.8rem; }
   .invite { padding-top: 5cqw; }
-  .invite-names { font-size: 11cqw; }
+  .invite-names { font-size: 9.5cqw; }
   .invite-date { margin-top: 1.8cqw; font-size: 0.56rem; letter-spacing: 0.14em; }
   .invite-rsvp { margin-top: 2cqw; font-size: 0.85rem; padding: 0.3rem 1rem; }
   .invite-note { margin-top: 1.8cqw; font-size: 0.9rem; }
