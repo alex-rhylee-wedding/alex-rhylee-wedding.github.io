@@ -22,6 +22,19 @@ function syncAttending() {
 attendingSelect.addEventListener("change", syncAttending);
 syncAttending();
 
+// "Other" drink: show a text box and require it while it's showing.
+const drinkSelect = rsvpForm.elements.drink;
+const drinkOther = document.getElementById("rsvp-drink-other");
+const drinkOtherInput = rsvpForm.elements.drink_other;
+function syncDrinkOther() {
+  const show = drinkSelect.value === "Other" && attendingSelect.value !== "No";
+  drinkOther.hidden = !show;
+  drinkOtherInput.required = show;
+}
+drinkSelect.addEventListener("change", syncDrinkOther);
+attendingSelect.addEventListener("change", syncDrinkOther);
+syncDrinkOther();
+
 function showStatus(text) {
   rsvpStatus.textContent = text;
   rsvpStatus.hidden = !text;
@@ -42,7 +55,12 @@ rsvpForm.addEventListener("submit", (e) => {
   }
 
   const data = new FormData(rsvpForm);
-  if (data.get("attending") === "No") { data.delete("drink"); data.delete("dietary"); }
+  if (data.get("attending") === "No") {
+    data.delete("drink"); data.delete("dietary");
+  } else if (data.get("drink") === "Other") {
+    data.set("drink", "Other: " + String(data.get("drink_other")).trim());
+  }
+  data.delete("drink_other");
   const btn = rsvpForm.querySelector('button[type="submit"]');
   btn.disabled = true;
   btn.textContent = "Sending…";

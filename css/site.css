@@ -296,6 +296,88 @@ body.home .countdown-cell { background: var(--rsvp-gold); border-color: rgba(104
   .story-video { width: 62cqw; }
 }
 
+/* ---------------------------------------------------------
+   FAQ PAGES ON THE BUTTER STYLE (body.home + .page-header)
+   --------------------------------------------------------- */
+body.home .page-header {
+  min-height: 0;
+  padding: 2.6rem 1.5rem 0.4rem;
+  background: var(--butter);
+}
+body.home .page-title {
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 8vw, 4.4rem);
+}
+body.home .page-header .rule { background: var(--golden); height: 2px; }
+body.home .page-lead { font-family: var(--font-display); font-size: 1.2rem; }
+body.home .page-body { padding-top: 2rem; }
+body.home .panel-block {
+  background: #FCF5D8;
+  border: 1px solid rgba(104, 114, 56, 0.35);
+  border-radius: 2px;
+}
+body.home .panel-block h2,
+body.home .panel-block h3 { color: var(--deep-olive); }
+body.home .panel-block p,
+body.home .panel-block li { color: var(--deep-olive); }
+body.home .btn-outline { border-color: var(--deep-olive); color: var(--deep-olive); border-radius: 999px; }
+body.home .btn-outline:hover { background: var(--deep-olive); color: var(--butter); }
+body.home .form-grid input,
+body.home .form-grid textarea,
+body.home .form-grid select { background: var(--butter); border-color: var(--sage-olive); }
+body.home .map-frame { border-color: var(--rsvp-gold); outline-color: rgba(104,114,56,0.35); }
+body.home .tbd { color: #A07A2E; border-color: #C9A24E; }
+.panel-block a:not(.btn) { color: var(--deep-olive); text-underline-offset: 3px; }
+.panel-block a:not(.btn):hover { color: var(--hot-pink); }
+
+/* card grid (food trucks, hotels) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.2rem;
+  margin: 1.2rem 0;
+}
+.card-grid .panel-block { margin: 0; display: flex; flex-direction: column; }
+.card-grid .btn-row { margin-top: auto; padding-top: 1rem; }
+.section-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2rem;
+  text-align: center;
+  color: var(--deep-olive);
+  margin: 2.4rem 0 0;
+}
+.hotel-facts { margin: 0.8rem 0 0; display: grid; gap: 0.35rem; }
+.hotel-facts div { display: flex; flex-direction: column; gap: 0.1rem; border-top: 1px dashed rgba(104,114,56,0.3); padding-top: 0.4rem; }
+.hotel-facts dt { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage-olive); }
+.hotel-facts dd { margin: 0; font-family: var(--font-display); font-size: 1.1rem; color: var(--deep-olive); }
+.hotel-tag {
+  align-self: flex-start;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--rsvp-gold);
+  border: 1px solid rgba(104,114,56,0.35);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  margin-bottom: 0.7rem;
+  color: var(--deep-olive);
+}
+.hotel-list { list-style: none; margin: 0; padding: 0 !important; }
+.hotel-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed rgba(104,114,56,0.3);
+}
+.hotel-list li:last-child { border-bottom: 0; }
+.hotel-list span { font-family: var(--font-display); font-size: 1.1rem; }
+.hotel-list small { white-space: nowrap; font-size: 0.85rem; color: var(--sage-olive); }
+.fine-print { font-size: 0.85rem; font-style: italic; }
+
 /* patterned ribbon under the frame (img/floral-strip.webp) */
 .floral-strip {
   width: min(100% - 3rem, 56rem);
@@ -307,6 +389,7 @@ body.home .countdown-cell { background: var(--rsvp-gold); border-color: rgba(104
 /* footer mark: "A & R · 08.14.2027" */
 .footer-mark {
   font-family: var(--font-display);
+  font-style: italic;
   font-size: clamp(1.6rem, 4vw, 2.4rem);
   color: var(--deep-olive);
 }
