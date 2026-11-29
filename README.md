@@ -4,7 +4,7 @@ Pure HTML/CSS/JS, no build step — works directly on GitHub Pages.
 
 ## Layout
 ```
-index.html            Home: one long scrolling page (hero, countdown, welcome, detail cards)
+index.html            Home: invitation-style flower frame, pattern strip, countdown
 save-the-date/        The original save-the-date (form → video → envelope)
 more/                 Save-the-date page 2 (countdown + engagement photo)
 dress-code/           Tab pages, one folder each
@@ -12,23 +12,28 @@ food-menu/
 drink-requests/
 lodging/
 directions/
+registry/             Placeholder ("coming soon")
+rsvp/                 Placeholder ("coming soon")
 css/style.css         Original tokens, fonts, save-the-date styles (shared by every page)
 css/site.css          Home page + tab page styles
-css/menu.css          Hamburger button + drop-down menu
-js/menu.js            Builds the menu on every page  ← tab list lives here
-js/home.js            Home countdown + detail cards  ← wedding date lives here
+css/menu.css          Top nav + FAQ drop-down (home), hamburger menu (other pages)
+js/menu.js            Builds the menu on every page  ← page list (MENU_ITEMS) lives here
+js/home.js            Home date line + countdown     ← wedding date lives here
+img/floral-frame.webp Flower frame behind the home page names
+img/floral-strip.webp Pattern strip under the frame
 js/drinks.js          Drink request form             ← form endpoint lives here
 js/script.js          Save-the-date page logic (unchanged)
 img/qr-code.png/.svg  QR code to the home page
 ```
 
-## Add a new tab
-1. In `js/menu.js`, add a line to `MENU_ITEMS`, e.g.
-   `{ label: "Registry", path: "registry/", blurb: "Where to find our registry." },`
-2. Copy the `dress-code/` folder, rename it to `registry/`, and edit the
+## Add a new page
+1. In `js/menu.js`, add a line to `MENU_ITEMS` — at the top level, or inside
+   FAQ's `children` to put it in the drop-down, e.g.
+   `{ label: "Schedule", path: "schedule/" },`
+2. Copy the `dress-code/` folder, rename it to `schedule/`, and edit the
    title and content in its `index.html`.
 
-The menu on every page and the cards on the home page update automatically.
+The top nav on the home page and the menu on every other page update automatically.
 
 ## Fill in details
 Each tab page has `<span class="tbd">Details coming soon</span>` markers and

@@ -20,19 +20,34 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/menu.css">
 </head>
-<body class="site" data-root="">
+<body class="site home" data-root="" data-nav="top">
 
 <main>
-  <!-- HERO -->
+  <!-- HERO: invitation-style flower frame -->
   <section class="hero" id="top">
-    <p class="eyebrow">We're getting married</p>
-    <h1 class="hero-names">Rhylee <span class="amp">&amp;</span> Alex</h1>
-    <span class="rule"></span>
-    <p class="hero-date" id="hero-date">Saturday, August 14, 2027</p>
-    <p class="hero-place">Sabillasville, Maryland</p>
-    <a href="#countdown" class="scroll-cue">Scroll</a>
+    <!-- top navigation bar is inserted here by js/menu.js -->
+    <div class="invite-frame">
+      <div class="invite">
+        <h1 class="invite-names">
+          <span>Alex</span>
+          <span class="amp">&amp;</span>
+          <span>Rhylee</span>
+        </h1>
+        <p class="invite-date" id="hero-date">Saturday, August 14, 2027 &middot; 2 PM</p>
+        <a class="invite-rsvp" href="rsvp/">Kindly RSVP</a>
+        <p class="invite-note">We can't wait to celebrate with you.</p>
+        <span class="invite-rule"></span>
+        <p class="invite-place">
+          6612 Harbaugh Road<br>
+          Sabillasville, Maryland 21780<br>
+          <em>Reception to follow</em>
+        </p>
+        <a class="invite-link" href="directions/">Get directions</a>
+      </div>
+    </div>
   </section>
 
+  <div class="floral-strip" aria-hidden="true"></div>
 
   <!-- COUNTDOWN -->
   <section class="band band--paper" id="countdown">
@@ -47,50 +62,10 @@
     </div>
   </section>
 
-  <!-- WELCOME + PHOTO -->
-  <section class="band" id="welcome">
-    <div class="wrap welcome reveal-on-scroll">
-      <div>
-        <p class="eyebrow">Welcome</p>
-        <h2 class="section-title">We're so glad you're here</h2>
-        <p class="section-copy">
-          This is your home base for our wedding day. Everything you need is
-          right here: what to wear, what we're serving, where to stay, and how
-          to find us. We'll keep adding to it as the day gets closer, so check
-          back from time to time.
-        </p>
-        <p class="script-note">We can't wait to celebrate with you</p>
-      </div>
-      <div class="photo-frame">
-        <img src="more/engagement.jpg" alt="Alex proposing to Rhylee outdoors at sunset">
-      </div>
-    </div>
-  </section>
-
-  <!-- DETAILS: one card per menu tab, filled in by js/home.js -->
-  <section class="band band--deep" id="details">
-    <div class="wrap">
-      <div class="reveal-on-scroll">
-        <p class="eyebrow">The details</p>
-        <h2 class="section-title">Everything you'll need</h2>
-      </div>
-      <div class="cards" id="detail-cards"></div>
-    </div>
-  </section>
-
-  <!-- SIGN-OFF -->
-  <section class="band signoff-band" id="signoff">
-    <div class="wrap reveal-on-scroll">
-      <p class="eyebrow">With love</p>
-      <p class="hero-names">Rhylee <span class="amp">&amp;</span> Alex</p>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
-  <span class="footer-names">Rhylee &amp; Alex</span>
-  <a href="./">Back to home</a>
+  <span class="footer-mark">A &amp; R &middot; 08.14.2027</span>
 </footer>
 
 <script src="js/menu.js"></script>

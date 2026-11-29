@@ -41,15 +41,135 @@ body.site { background: var(--cream); }
     url('img/meadow-sunset.jpg') center / cover no-repeat;
 }
 .hero {
-  min-height: 100vh;
-  min-height: 100svh;
+  justify-content: flex-start;
+  padding: 0 1.5rem 2.5rem;
   background: var(--butter);   /* solid butter yellow on the home page instead of the meadow painting */
 }
-/* wedding-palette accents on the butter hero */
-.hero .eyebrow,
-.hero .hero-place { color: var(--deep-olive); }
-.hero .hero-names .amp { color: var(--hot-pink); }
-.hero .rule { background: var(--golden); height: 2px; }
+
+/* HOME PAGE: every bit of text in deep olive. Re-pointing the text-color
+   tokens here (only on body.home) recolors the hero, countdown and footer
+   without touching the tab pages or save-the-date. */
+body.home {
+  --ink: var(--deep-olive);
+  --ink-soft: var(--deep-olive);
+  --sage-deep: var(--deep-olive);
+  --rose: var(--deep-olive);
+  background: var(--butter);
+}
+body.home .band--paper { background: transparent; }
+
+/* ---------------------------------------------------------
+   INVITATION FRAME (home hero) — flower art in img/floral-frame.webp,
+   text sized relative to the frame (cqw = 1% of the frame's width)
+   so it keeps the same proportions on every screen.
+   --------------------------------------------------------- */
+.invite-frame {
+  container-type: inline-size;
+  width: min(100%, 56rem);
+  aspect-ratio: 1380 / 1300;
+  margin: 1.6rem auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('../img/floral-frame.webp') center / 100% 100% no-repeat;
+}
+.invite {
+  padding-top: 4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--deep-olive);
+}
+.invite-names {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14cqw;
+  line-height: 0.92;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.invite-names .amp { font-size: 0.62em; line-height: 1.1; }
+.invite-date {
+  margin: 3.6cqw 0 0;
+  font-family: var(--font-body);
+  font-size: max(0.6rem, 1.35cqw);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.invite-rsvp {
+  margin-top: 2.6cqw;
+  padding: 0.9cqw 3.6cqw;
+  border: 1px solid var(--deep-olive);
+  border-radius: 50%;
+  background: #F8E2A4;
+  box-shadow: 0 0 0 0.45cqw var(--butter), 0 0 0 calc(0.45cqw + 1px) var(--deep-olive);
+  font-family: var(--font-display);
+  font-size: max(0.95rem, 2.5cqw);
+  letter-spacing: 0.05em;
+  color: var(--deep-olive);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.invite-rsvp:hover { background: var(--golden); }
+.invite-note {
+  margin: 2.6cqw 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: max(0.95rem, 2.7cqw);
+}
+.invite-rule {
+  display: block;
+  width: 8cqw;
+  height: 1px;
+  background: var(--deep-olive);
+  margin: 2.4cqw auto;
+}
+.invite-place {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: max(0.88rem, 2.15cqw);
+  line-height: 1.4;
+}
+.invite-link {
+  margin-top: 1.6cqw;
+  font-family: var(--font-display);
+  font-size: max(0.85rem, 1.8cqw);
+  color: var(--deep-olive);
+  text-underline-offset: 3px;
+}
+.invite-link:hover { color: var(--hot-pink); }
+
+/* patterned ribbon under the frame (img/floral-strip.webp) */
+.floral-strip {
+  width: min(100% - 3rem, 56rem);
+  aspect-ratio: 1380 / 58;
+  margin: 0 auto;
+  background: url('../img/floral-strip.webp') center / 100% 100% no-repeat;
+}
+
+/* footer mark: "A & R · 08.14.2027" */
+.footer-mark {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--deep-olive);
+}
+
+@media (max-width: 560px) {
+  .hero { padding: 0 0 2rem; }
+  .invite-frame { margin-top: 0.8rem; }
+  .invite { padding-top: 5cqw; }
+  .invite-names { font-size: 11cqw; }
+  .invite-date { margin-top: 1.8cqw; font-size: 0.56rem; letter-spacing: 0.14em; }
+  .invite-rsvp { margin-top: 2cqw; font-size: 0.85rem; padding: 0.3rem 1rem; }
+  .invite-note { margin-top: 1.8cqw; font-size: 0.9rem; }
+  .invite-rule { margin: 1.8cqw auto; }
+  .invite-place { font-size: 0.8rem; line-height: 1.3; }
+  .invite-link { margin-top: 1cqw; font-size: 0.78rem; }
+}
 .page-header { min-height: 44vh; }
 
 .hero-names {

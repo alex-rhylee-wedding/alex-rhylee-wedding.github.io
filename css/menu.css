@@ -113,3 +113,122 @@
 @media (prefers-reduced-motion: reduce) {
   .menu-panel, .menu-toggle, .menu-toggle-bars span { transition: none; }
 }
+
+/* hamburger: FAQ group heading + its indented pages */
+.menu-group-label {
+  margin: 0.6rem 0 0.1rem;
+  padding: 0 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.menu-group ul { list-style: none; margin: 0 0 0.4rem; padding: 0 0 0 0.8rem; }
+.menu-group a { text-transform: none; letter-spacing: 0.02em; font-size: 0.92rem; }
+
+/* =========================================================
+   TOP NAVIGATION BAR — used instead of the hamburger on pages
+   whose <body> has data-nav="top" (the home page).
+   ========================================================= */
+.top-nav {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  padding: 1.6rem 1rem 0;
+  text-align: center;
+  --nav-olive: var(--deep-olive, #687238);
+}
+.top-nav-mark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--nav-olive);
+  text-decoration: none;
+}
+.top-nav-mark span { font-size: 0.85em; padding: 0 0.05em; }
+.top-nav > ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem clamp(2rem, 7vw, 5.5rem);
+}
+.top-nav > ul > li { position: relative; }
+.top-nav > ul > li > a,
+.dropdown-toggle {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--nav-olive);
+  background: none;
+  border: 0;
+  padding: 0.35rem 0;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.top-nav > ul > li > a:hover,
+.dropdown-toggle:hover { color: var(--hot-pink, #E96B8A); }
+.top-nav > ul > li > a[aria-current="page"] { border-bottom-color: var(--golden, #F1BF5D); }
+.dropdown-toggle .caret { font-size: 0.6em; margin-left: 0.3em; vertical-align: 0.2em; }
+
+/* FAQ drop-down panel */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 30;
+  width: 13.6rem;
+  margin: 0.7rem 0 0;
+  padding: 0.5rem;
+  list-style: none;
+  text-align: left;
+  background: var(--butter, #FAF0C4);
+  border: 1px solid var(--nav-olive);
+  box-shadow: 0 18px 36px -24px rgba(59, 54, 46, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+/* invisible bridge so the panel doesn't close while the mouse travels to it */
+.dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -0.8rem; height: 0.8rem; }
+.has-dropdown.is-open .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.dropdown a {
+  display: block;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--nav-olive);
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.dropdown a:hover,
+.dropdown a:focus-visible { background: #F6DFA0; outline: none; }
+
+@media (max-width: 560px) {
+  .top-nav { padding-top: 1rem; }
+  .top-nav-mark { font-size: 1.9rem; }
+  .top-nav > ul { gap: 0.3rem 1.4rem; margin-top: 0.7rem; }
+  .top-nav > ul > li > a, .dropdown-toggle { font-size: 0.68rem; letter-spacing: 0.12em; }
+  .dropdown { width: 12.5rem; }
+  .dropdown a { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropdown { transition: none; }
+}
