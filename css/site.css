@@ -4,6 +4,16 @@
    .section-title, .section-copy all come from there).
    ========================================================= */
 
+/* Wedding palette (home + tab pages only; save-the-date keeps its own colors) */
+:root {
+  --butter:       #FAF0C4;
+  --hot-pink:     #E96B8A;
+  --golden:       #F1BF5D;
+  --lilac:        #D9ABC4;
+  --sage-olive:   #878C55;
+  --deep-olive:   #687238;
+}
+
 /* style.css snaps every .screen; the home page scrolls freely */
 body.site main { scroll-snap-type: none; }
 body.site { background: var(--cream); }
@@ -30,7 +40,16 @@ body.site { background: var(--cream); }
     linear-gradient(rgba(250, 246, 236, 0.45), rgba(250, 246, 236, 0.6)),
     url('img/meadow-sunset.jpg') center / cover no-repeat;
 }
-.hero { min-height: 100vh; min-height: 100svh; }
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--butter);   /* solid butter yellow on the home page instead of the meadow painting */
+}
+/* wedding-palette accents on the butter hero */
+.hero .eyebrow,
+.hero .hero-place { color: var(--deep-olive); }
+.hero .hero-names .amp { color: var(--hot-pink); }
+.hero .rule { background: var(--golden); height: 2px; }
 .page-header { min-height: 44vh; }
 
 .hero-names {
