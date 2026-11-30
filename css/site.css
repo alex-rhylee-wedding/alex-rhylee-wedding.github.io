@@ -376,6 +376,15 @@ body.home .tbd { color: #A07A2E; border-color: #C9A24E; }
 .hotel-list li:last-child { border-bottom: 0; }
 .hotel-list span { font-family: var(--font-display); font-size: 1.1rem; }
 .hotel-list small { white-space: nowrap; font-size: 0.85rem; color: var(--sage-olive); }
+.hotel-urgent {
+  margin: 0.6rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid var(--hot-pink);
+  background: rgba(233, 107, 138, 0.08);
+  font-size: 0.9rem;
+  color: var(--deep-olive);
+}
+.card-grid .btn-row { flex-wrap: wrap; gap: 0.6rem; }
 .fine-print { font-size: 0.85rem; font-style: italic; }
 
 /* patterned ribbon under the frame (img/floral-strip.webp) */
