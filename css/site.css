@@ -385,6 +385,9 @@ body.home .tbd { color: #A07A2E; border-color: #C9A24E; }
   color: var(--deep-olive);
 }
 .card-grid .btn-row { flex-wrap: wrap; gap: 0.6rem; }
+.dc-list { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.pin-board { margin: 1.2rem 0 0; display: flex; justify-content: center; min-height: 3rem; }
+.dc-list li { margin: 0.35rem 0; line-height: 1.5; }
 .fine-print { font-size: 0.85rem; font-style: italic; }
 
 /* patterned ribbon under the frame (img/floral-strip.webp) */
